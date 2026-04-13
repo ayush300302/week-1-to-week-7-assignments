@@ -1,0 +1,23 @@
+{
+  "q1_avg_l2_difference_vs_sklearn": 11.143091314083334,
+  "q1_electronics_highest_avg_tfidf_word": "this",
+  "q1_electronics_highest_avg_tfidf_score": 0.06571774137498006,
+  "q2_metrics": {
+    "doc_42_global_index": 228,
+    "tf_fabric_doc_42": 0.0,
+    "idf_fabric": 10.230142999272362,
+    "tfidf_fabric_doc_42": 0.0,
+    "idf_the": 2.2261114914196636,
+    "idf_embroidery": 10.230142999272362,
+    "arithmetic_steps": [
+      "Doc_42 in Clothing subset maps to global row index 228.",
+      "Count('fabric' in Doc_42) = 0; total tokens in Doc_42 = 1.",
+      "TF('fabric', Doc_42) = 0/1 = 0.00000000",
+      "IDF('fabric') = ln((1 + 10199)/(1 + 0)) + 1 = 10.23014300",
+      "TF-IDF('fabric', Doc_42) = 0.00000000 * 10.23014300 = 0.00000000",
+      "IDF('the') = ln((1 + 10199)/(1 + 2992)) + 1 = 2.22611149",
+      "IDF('embroidery') = ln((1 + 10199)/(1 + 0)) + 1 = 10.23014300"
+    ]
+  },
+  "q2_rebuttal": "Raw word frequency overvalues common words and fails to capture which terms are truly informative. TF-IDF keeps the local importance of a term inside a review while discounting terms that appear almost everywhere in the corpus. That balance is exactly why TF-IDF improves retrieval quality compared with plain counts, especially in large e-commerce text datasets."
+}

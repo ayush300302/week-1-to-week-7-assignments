@@ -1,0 +1,73 @@
+{
+  "dataset_rows": 10199,
+  "language_distribution": {
+    "English": 8200,
+    "Hindi": 1001,
+    "Code-mixed": 998
+  },
+  "category_distribution": {
+    "Home": 1714,
+    "Books": 1706,
+    "Electronics": 1702,
+    "Clothing": 1701,
+    "Beauty": 1694,
+    "Food": 1682
+  },
+  "q1_patterns": {
+    "negation": {
+      "example": "not bad at all",
+      "feature_engineering": "Negation scope tagging: convert bad->NOT_bad when preceded by negation cues.",
+      "baseline_failure": "BOW treats bad as negative and misses negation flip."
+    },
+    "sarcasm": {
+      "example": "Wow great! Broke on day 1",
+      "feature_engineering": "Contrast signal features between positive phrase and failure phrase.",
+      "baseline_failure": "Lexicon baseline overweights great and misses sarcasm."
+    },
+    "code_mixing": {
+      "example": "Product bahut accha hai lekin delivery late thi",
+      "feature_engineering": "Normalize Hinglish tokens and map cross-lingual sentiment lexicon.",
+      "baseline_failure": "English-only tokenization drops Hindi sentiment words."
+    },
+    "implicit": {
+      "example": "Returned it within 2 hours",
+      "feature_engineering": "Return/refund action cues as implicit negative intent features.",
+      "baseline_failure": "No explicit sentiment terms so baseline predicts neutral."
+    },
+    "comparative": {
+      "example": "Way better than my previous Samsung",
+      "feature_engineering": "Comparative relation extraction with directionality (better-than).",
+      "baseline_failure": "Baseline misses target-relative polarity."
+    }
+  },
+  "q2": {
+    "why_harder": [
+      "Aspect-level tasks require detecting multiple targets in one review.",
+      "Different aspects can carry opposite sentiment in the same sentence.",
+      "Aspect boundary annotation is noisy and harder than review-level labels."
+    ],
+    "improvement_plan_to_80_plus": [
+      "Use aspect extraction (BIO tagging) before sentiment classification.",
+      "Fine-tune transformer with multi-task setup: aspect term + polarity.",
+      "Augment hard cases: negation, sarcasm, code-mixing, implicit sentiment.",
+      "Add dependency parsing features and targeted error-analysis relabeling."
+    ],
+    "aspect_sentiment_pairs": [
+      [
+        "camera quality",
+        "positive",
+        "Amazing camera quality"
+      ],
+      [
+        "battery",
+        "negative",
+        "battery is atrocious"
+      ],
+      [
+        "customer support",
+        "negative",
+        "customer support was unhelpful"
+      ]
+    ]
+  }
+}
